@@ -25,9 +25,7 @@ final class TagCollection extends TypedCollection
         return Tag::class;
     }
 
-    /**
-     * Returns a collection with $tag at the end, replacing any tag with the same name and value.
-     */
+    // Deliberate: add keeps one tag per type and value, moved to where it was last added — see ADR-0151
     public function add(Tag $tag): self
     {
         return new self([...$this->remove($tag)->items, $tag]);

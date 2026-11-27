@@ -110,10 +110,7 @@ final readonly class Rumour
         return new self($this->pubkey, $createdAt, $this->kind, $this->tags, $this->content);
     }
 
-    /**
-     * This rumour with one NIP-40 `expiration` tag naming $expiresAt, replacing any it carries — a reader tolerates
-     * many (nostr-adrs ADR-0011), but a writer emits exactly one.
-     */
+    // Deliberate: a reader tolerates many expiration tags but a writer emits exactly one — see nostr-adrs ADR-0011
     public function withExpiration(Timestamp $expiresAt): self
     {
         $tags = [];

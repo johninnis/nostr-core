@@ -40,9 +40,7 @@ final readonly class SubscriptionCollection implements IteratorAggregate, Counta
         $this->subscriptions = $keyed;
     }
 
-    /**
-     * Returns a collection with $subscription added, replacing in its place any subscription with the same id.
-     */
+    // Deliberate: add replaces, in its place, a subscription held under the same id — see ADR-0097
     public function add(Subscription $subscription): self
     {
         return new self([...$this->toArray(), $subscription]);

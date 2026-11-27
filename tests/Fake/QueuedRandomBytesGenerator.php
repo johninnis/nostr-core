@@ -11,9 +11,9 @@ use RuntimeException;
 final class QueuedRandomBytesGenerator implements RandomBytesGeneratorInterface
 {
     /**
-     * @param list<string> $queue each entry consumed in order; the next bytes() call returns the next entry
+     * @param list<string> $bytesInCallOrder
      */
-    public function __construct(private array $queue)
+    public function __construct(private array $bytesInCallOrder)
     {
     }
 
@@ -25,11 +25,11 @@ final class QueuedRandomBytesGenerator implements RandomBytesGeneratorInterface
     #[Override]
     public function bytes(int $length): string
     {
-        if ([] === $this->queue) {
+        if ([] === $this->bytesInCallOrder) {
             throw new RuntimeException(sprintf('QueuedRandomBytesGenerator exhausted on bytes(%d) call', $length));
         }
 
-        $next = array_shift($this->queue);
+        $next = array_shift($this->bytesInCallOrder);
 
         if (strlen($next) !== $length) {
             throw new RuntimeException(sprintf('QueuedRandomBytesGenerator: expected %d bytes for next call, queued entry has %d', $length, strlen($next)));
